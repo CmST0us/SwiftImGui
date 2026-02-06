@@ -1,9 +1,29 @@
+# macOS
 .DS_Store
-/.build
-/Packages
+
+# Xcode
 /*.xcodeproj
 xcuserdata/
+DerivedData/
+*.xcworkspace
+
+# Swift Package Manager
+/.build
+/Packages
 .swiftpm
-.vscode
-.build
+
+# CMake
 /CMakeFiles
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# IDE
+.vscode
+.idea
+
+# Generated binaries
+*.o
+*.dylib
+*.so
+*.a

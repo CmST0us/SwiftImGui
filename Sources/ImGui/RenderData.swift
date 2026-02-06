@@ -1,6 +1,6 @@
 //
-//  File.swift
-//  File
+//  RenderData.swift
+//  SwiftImGui
 //
 //  Created by Thomas Roughton on 13/09/21.
 //
@@ -8,6 +8,8 @@
 import CImGui
 #if canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
 #endif
 
 extension ImGui {

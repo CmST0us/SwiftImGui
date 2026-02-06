@@ -1,6 +1,6 @@
 //
-//  File.swift
-//  File
+//  ImGui+SwiftExtensions.swift
+//  SwiftImGui
 //
 //  Created by Thomas Roughton on 13/09/21.
 //
@@ -8,6 +8,8 @@
 import CImGui
 #if canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
 #endif
 
 func scan<
@@ -70,21 +72,21 @@ extension ImGui {
     }
     
     @discardableResult
-    public static func inputText(label: String, string: inout String, callback: ImGuiInputTextCallback? = nil, userData: UnsafeMutableRawPointer? = nil, flags: InputTextFlags = []) -> Bool {
-        let bufferSize = 256
-        var buffer = [CChar](repeating: 0, count: bufferSize)
+    public static func inputText(label: String, string: inout String, bufferSize: Int = 256, callback: ImGuiInputTextCallback? = nil, userData: UnsafeMutableRawPointer? = nil, flags: InputTextFlags = []) -> Bool {
+        let capacity = max(bufferSize, string.utf8.count + 1)
+        var buffer = [CChar](repeating: 0, count: capacity)
         string.withCString { cString in
-            buffer.withUnsafeMutableBytes { buffer in
-                buffer.baseAddress?.copyMemory(from: string, byteCount: strlen(cString))
+            buffer.withUnsafeMutableBytes { bufferPtr in
+                bufferPtr.baseAddress?.copyMemory(from: cString, byteCount: strlen(cString))
             }
         }
-        
-        let shouldUpdate = igInputText(label, &buffer, bufferSize, flags.rawValue, callback, userData)
-        
+
+        let shouldUpdate = igInputText(label, &buffer, capacity, flags.rawValue, callback, userData)
+
         if shouldUpdate {
-            buffer.withUnsafeBufferPointer { buffer in
-                let buffer = UnsafeRawPointer(buffer.baseAddress!).assumingMemoryBound(to: UInt8.self)
-                string = String(cString: buffer)
+            buffer.withUnsafeBufferPointer { bufferPtr in
+                let ptr = UnsafeRawPointer(bufferPtr.baseAddress!).assumingMemoryBound(to: UInt8.self)
+                string = String(cString: ptr)
             }
         }
         return shouldUpdate

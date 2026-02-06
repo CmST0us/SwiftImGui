@@ -8,7 +8,7 @@ bool imgui_backend_OpenGL2_Init() {
     return ImGui_ImplOpenGL2_Init();
 }
 void imgui_backend_OpenGL2_Shutdown() {
-    imgui_backend_OpenGL2_Shutdown();
+    ImGui_ImplOpenGL2_Shutdown();
 }
 void imgui_backend_OpenGL2_NewFrame() {
     ImGui_ImplOpenGL2_NewFrame();

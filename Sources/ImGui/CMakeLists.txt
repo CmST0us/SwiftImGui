@@ -2,6 +2,8 @@ add_library(ImGui)
 
 target_sources(ImGui PRIVATE
   ImGui.swift
+  ImGui+SwiftExtensions.swift
+  RenderData.swift
 )
 target_link_libraries(ImGui PRIVATE CImGui)
 
